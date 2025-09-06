@@ -1,0 +1,93 @@
+def registro_de_notas():
+    notas = []   # Lista para guardar notas
+    cursos = []  # Lista para guardar cursos
+    op = 0
+
+    while op != 7:
+        print("\n   MENU DE NOTAS UMG   ")
+        print("1. Ingresar nota")
+        print("2. Ingresar curso")
+        print("3. Mostrar notas")
+        print("4. Mostrar cursos")
+        print("5. Eliminar nota")
+        print("6. Eliminar curso")
+        print("7. Salir del registro")
+
+        try:
+            op = int(input("Seleccione una opción: "))
+        except ValueError:
+            print("⚠️ Debe ingresar un número válido")
+            continue
+
+        if op == 1:
+            try:
+                nota = float(input("Ingrese la nota: "))
+                if 0 <= nota <= 100:
+                    notas.append(nota)
+                    print("✅ Nota registrada con éxito.")
+                else:
+                    print("⚠️ La nota debe estar entre 0 y 100.")
+            except ValueError:
+                print("⚠️ Debe ingresar un número válido.")
+
+        elif op == 2:
+            curso = input("Ingrese el nombre del curso: ").strip()
+            if curso:
+                cursos.append(curso)
+                print("✅ Curso registrado con éxito.")
+            else:
+                print("⚠️ El curso no puede estar vacío.")
+
+        elif op == 3:
+            if notas:
+                print("\n📚 Lista de Notas:")
+                for i, nota in enumerate(notas, start=1):
+                    print(f"{i}. {nota}")
+                print(f"📊 Promedio: {sum(notas) / len(notas):.2f}")
+            else:
+                print("⚠️ No hay notas registradas.")
+
+        elif op == 4:
+            if cursos:
+                print("\n📖 Lista de Cursos:")
+                for i, curso in enumerate(cursos, start=1):
+                    print(f"{i}. {curso}")
+            else:
+                print("⚠️ No hay cursos registrados.")
+
+        elif op == 5:
+            if notas:
+                try:
+                    num = int(input("Ingrese el número de la nota a eliminar: "))
+                    if 1 <= num <= len(notas):
+                        eliminado = notas.pop(num - 1)
+                        print(f"🗑️ Nota {eliminado} eliminada.")
+                    else:
+                        print("⚠️ Número inválido.")
+                except ValueError:
+                    print("⚠️ Debe ingresar un número válido.")
+            else:
+                print("⚠️ No hay notas para eliminar.")
+
+        elif op == 6:
+            if cursos:
+                try:
+                    num = int(input("Ingrese el número del curso a eliminar: "))
+                    if 1 <= num <= len(cursos):
+                        eliminado = cursos.pop(num - 1)
+                        print(f"🗑️ Curso '{eliminado}' eliminado.")
+                    else:
+                        print("⚠️ Número inválido.")
+                except ValueError:
+                    print("⚠️ Debe ingresar un número válido.")
+            else:
+                print("⚠️ No hay cursos para eliminar.")
+
+        elif op == 7:
+            print("✅ Saliendo del sistema de registro...")
+
+        else:
+            print("⚠️ Opción no válida.")
+
+# Ejecutar el sistema
+registro_de_notas()

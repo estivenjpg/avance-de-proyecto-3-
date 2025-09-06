@@ -1,0 +1,32 @@
+def registro_notas():
+    # Leer 4 notas
+    nota1 = int(input("Ingrese la nota 1: "))
+    if nota1 > 61:
+        print("✅ APROBADO CON ÉXITO")
+    elif nota1 < 59:
+        print("❌ REPROBADO")
+
+    nota2 = int(input("Ingrese la nota 2: "))
+    if nota2 > 61:
+        print("✅ APROBADO CON ÉXITO")
+    elif nota2 < 59:
+        print("❌ REPROBADO")
+
+    nota3 = int(input("Ingrese la nota 3: "))
+    if nota3 > 61:
+        print("✅ APROBADO CON ÉXITO")
+    elif nota3 < 59:
+        print("❌ REPROBADO")
+
+    nota4 = int(input("Ingrese la nota 4: "))
+    if nota4 > 61:
+        print("✅ APROBADO CON ÉXITO")
+    elif nota4 < 59:
+        print("❌ REPROBADO")
+
+    # Calcular promedio
+    promedio = (nota1 + nota2 + nota3 + nota4) / 4
+    print(f"\n📊 EL PROMEDIO ES: {promedio:.2f}")
+
+# Ejecutar
+registro_notas()
